@@ -1,0 +1,22 @@
+name: Barba sandbox CI
+on:
+  push:
+    branches: [demo/barba-sandbox]
+  pull_request:
+    paths: ['sandbox/**', '.github/workflows/sandbox-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sandbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
